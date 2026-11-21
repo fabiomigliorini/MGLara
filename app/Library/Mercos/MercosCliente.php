@@ -66,8 +66,35 @@ class MercosCliente {
         return $mp;
     }
 
-    public static function buscaPessoa ($cnpj, $ie)
+    // Decide se o documento do Mercos e CPF: pelo tipo do cliente quando vier,
+    // senao so digitos com ate 11 posicoes e CPF (CNPJ pode ter letras)
+    private static function documentoFisica ($cnpj, $tipo = null)
     {
+        if ($tipo == 'F') {
+            return true;
+        }
+        if ($tipo == 'J') {
+            return false;
+        }
+        $doc = preg_replace('/[^0-9A-Z]/', '', strtoupper($cnpj));
+        return (ctype_digit($doc) && strlen($doc) <= 11);
+    }
+
+    // Documento no formato do tblpessoa.cnpj (varchar): maiusculo, so [0-9A-Z],
+    // CPF com 11 posicoes e CNPJ com 14, completados com zeros a esquerda
+    private static function documento ($cnpj, $fisica)
+    {
+        $doc = preg_replace('/[^0-9A-Z]/', '', strtoupper($cnpj));
+        if ($doc === '') {
+            return null;
+        }
+        return str_pad($doc, ($fisica)?11:14, '0', STR_PAD_LEFT);
+    }
+
+    public static function buscaPessoa ($cnpj, $ie, $tipo = null)
+    {
+        $fisica = static::documentoFisica($cnpj, $tipo);
+        $cnpj = static::documento($cnpj, $fisica);
         if (empty($cnpj)) {
             return null;
         }
@@ -77,9 +104,9 @@ class MercosCliente {
             where p.cnpj = :cnpj
         ";
         $params = [
-            'cnpj' => intval($cnpj)
+            'cnpj' => $cnpj
         ];
-	if ($cnpj < 99999999999) {
+	if ($fisica) {
             $ie = numeroLimpo($ie);
             if (!empty($ie)) {
                 $sql .= " and regexp_replace(p.ie, '[^0-9]+', '', 'g')::numeric = :ie ";
@@ -108,7 +135,7 @@ class MercosCliente {
             return $mc;
         }
         if ((empty($mc->codpessoa) || ($mc->cliente == 1))) {
-            $p = static::buscaPessoa($cli->cnpj, $cli->inscricao_estadual);
+            $p = static::buscaPessoa($cli->cnpj, $cli->inscricao_estadual, $cli->tipo);
             if ($p == null) {
                 $p = new Pessoa();
             } else {
@@ -119,7 +146,8 @@ class MercosCliente {
         } else {
             $p = $mc->Pessoa;
         }
-        $p->cnpj = $cli->cnpj;
+        $fisica = static::documentoFisica($cli->cnpj, $cli->tipo);
+        $p->cnpj = static::documento($cli->cnpj, $fisica);
         $p->ie = $cli->inscricao_estadual;
         $p->notafiscal = 0;
 
@@ -128,8 +156,7 @@ class MercosCliente {
         if (empty($p->fantasia)) {
             $p->fantasia = mb_substr($cli->razao_social, 0, 50);
         }
-        $p->fisica = ($cli->tipo == 'F')?true:false;
-        $p->cnpj = $cli->cnpj;
+        $p->fisica = $fisica;
         $p->ie = $cli->inscricao_estadual;
 
         $p->endereco = $cli->rua;
