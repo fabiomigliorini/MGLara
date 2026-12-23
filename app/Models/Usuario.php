@@ -183,12 +183,6 @@ namespace MGLara\Models;
  * @property  Tributacao[]                   $TributacaoCriacaoS
  * @property  TributacaoNaturezaOperacao[]   $TributacaoNaturezaOperacaoAlteracaoS
  * @property  TributacaoNaturezaOperacao[]   $TributacaoNaturezaOperacaoCriacaoS
- * @property  Meta[]                         $MetaAlteracaoS
- * @property  Meta[]                         $MetaCriacaoS
- * @property  MetaFilial[]                   $MetaFilialAlteracaoS
- * @property  MetaFilial[]                   $MetaFilialCriacaoS
- * @property  MetaFilialPessoa[]             $MetaFilialPessoaAlteracaoS
- * @property  MetaFilialPessoa[]             $MetaFilialPessoaCriacaoS
  * @property  Cargo[]                        $CargoAlteracaoS
  * @property  Cargo[]                        $CargoCriacaoS
  * @property  UnidadeMedida[]                $UnidadeMedidaAlteracaoS
@@ -1076,36 +1070,6 @@ class Usuario extends MGModel implements AuthenticatableContract, CanResetPasswo
     public function UnidadeMedidaCriacaoS()
     {
         return $this->hasMany(UnidadeMedida::class, 'codusuario', 'codusuariocriacao');
-    }
-
-    public function MetaCriacaoS()
-    {
-        return $this->hasMany(Meta::class, 'codusuario', 'codusuarioalteracao');
-    }
-
-    public function MetaAlteracaoS()
-    {
-        return $this->hasMany(Meta::class, 'codusuario', 'codusuariocriacao');
-    }
-
-    public function MetaFilialCriacaoS()
-    {
-        return $this->hasMany(MetaFilial::class, 'codusuario', 'codusuarioalteracao');
-    }
-
-    public function MetaFilialAlteracaoS()
-    {
-        return $this->hasMany(MetaFilial::class, 'codusuario', 'codusuariocriacao');
-    }
-
-    public function MetaFilialPessoaCriacaoS()
-    {
-        return $this->hasMany(MetaFilialPessoa::class, 'codusuario', 'codusuarioalteracao');
-    }
-
-    public function MetaFilialPessoaAlteracaoS()
-    {
-        return $this->hasMany(MetaFilialPessoa::class, 'codusuario', 'codusuariocriacao');
     }
 
     public function CargoCriacaoS()

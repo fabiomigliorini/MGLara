@@ -17,7 +17,6 @@ namespace MGLara\Models;
  * @property  Usuario                        $UsuarioCriacao
  *
  * Tabelas Filhas
- * @property  MetaFilialPessoa[]             $MetaFilialPessoaS
  */
 
 class Cargo extends MGModel
@@ -48,10 +47,5 @@ class Cargo extends MGModel
 
 
     // Tabelas Filhas
-    public function MetaFilialPessoaS()
-    {
-        return $this->hasMany(MetaFilialPessoa::class, 'codcargo', 'codcargo');
-    }
-
 
 }
