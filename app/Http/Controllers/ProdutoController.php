@@ -760,7 +760,6 @@ class ProdutoController extends Controller
             $variacoes[] = [
                 'codprodutovariacao' => $pv->codprodutovariacao,
                 'referencia' => $pv->referencia ?? $pv->Produto->referencia,
-                'marca' => (!empty($pv->codmarca) ? $pv->Marca->marca : null),
                 'variacao' => $pv->variacao,
                 'barras' => $produtobarras,
                 'saldo' => $saldo,

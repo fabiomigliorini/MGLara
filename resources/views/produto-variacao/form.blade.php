@@ -10,10 +10,6 @@
     </div>
 </div>
 <div class="form-group">
-    <label for="codmarca" class="col-sm-2 control-label">Marca</label>
-    <div class="col-sm-2">{!! Form::select2Marca('codmarca', null, ['class' => 'form-control','id'=>'codmarca', 'style'=>'width:100%']) !!}</div>
-</div>
-<div class="form-group">
     <label for="referencia" class="col-sm-2 control-label">{!! Form::label('Referencia:') !!}</label>
     <div class="col-sm-2">{!! Form::text('referencia', null, ['class'=> 'form-control', 'id'=>'referencia']) !!}
     </div>
@@ -68,43 +64,6 @@ $(document).ready(function() {
                 currentForm.submit();
             }
         });
-    });
-    $('#codmarca').select2({
-        placeholder:'Marca',
-        minimumInputLength: 1,
-        allowClear: true,
-        closeOnSelect: true,
-
-        formatResult: function(item) {
-            var markup = "<div class='row-fluid'>";
-            markup    += item.marca;
-            markup    += "</div>";
-            return markup;
-        },
-        formatSelection: function(item) {
-            return item.marca;
-        },
-        ajax:{
-            url: baseUrl + "/marca/listagem-json",
-            dataType: 'json',
-            quietMillis: 500,
-            data: function(term,page) {
-            return {q: term};
-        },
-        results: function(data,page) {
-            var more = (page * 20) < data.total;
-            return {results: data.items};
-        }},
-        initSelection: function (element, callback) {
-            $.ajax({
-              type: "GET",
-              url: baseUrl + "/marca/listagem-json",
-              data: "id="+<?php echo (isset($model->codmarca) ? $model->codmarca : "$('#codmarca').val()");?>,
-              dataType: "json",
-              success: function(result) { callback(result); }
-              });
-        },
-        width: 'resolve'
     });
 });
 </script>

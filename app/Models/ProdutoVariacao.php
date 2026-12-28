@@ -7,7 +7,6 @@ namespace MGLara\Models;
  * @property  bigint                         $codprodutovariacao                 NOT NULL DEFAULT nextval('tblprodutovariacao_codprodutovariacao_seq'::regclass)
  * @property  varchar(100)                   $variacao
  * @property  bigint                         $codproduto                         NOT NULL
- * @property  bigint                         $codmarca
  * @property  timestamp                      $alteracao
  * @property  bigint                         $codusuarioalteracao
  * @property  timestamp                      $criacao
@@ -15,7 +14,6 @@ namespace MGLara\Models;
  * @property  varchar(50)                    $referencia
  *
  * Chaves Estrangeiras
- * @property  Marca                          $Marca
  * @property  Usuario                        $UsuarioAlteracao
  * @property  Usuario                        $UsuarioCriacao
  * @property  Produto                        $Produto
@@ -32,7 +30,6 @@ class ProdutoVariacao extends MGModel
     protected $fillable = [
         'variacao',
         'codproduto',
-        'codmarca',
         'codprodutoimagem',
         'referencia',
     ];
@@ -43,11 +40,6 @@ class ProdutoVariacao extends MGModel
 
 
     // Chaves Estrangeiras
-    public function Marca()
-    {
-        return $this->belongsTo(Marca::class, 'codmarca', 'codmarca');
-    }
-
     public function UsuarioAlteracao()
     {
         return $this->belongsTo(Usuario::class, 'codusuarioalteracao', 'codusuario');
@@ -90,13 +82,11 @@ class ProdutoVariacao extends MGModel
 
         $this->_regrasValidacao = [
           'variacao' => "uniqueMultiple:tblprodutovariacao,codprodutovariacao,{$this->codprodutovariacao},variacao,codproduto,{$this->codproduto}",
-          'codmarca' => "not_in:{$this->Produto->codmarca}"
         ];
         $this->_mensagensErro = [
             'variacao.unique_multiple' => 'Esta Variação já está cadastrada!',
             'variacao.min' => 'Variação deve ter mais de 3 caracteres!',
             'variacao.required' => 'Já existe uma Variação em branco, preencha a descrição desta nova Variação!',
-            'codmarca.not_in' => 'Somente selecione a Marca caso seja diferente do produto!',
         ];
 
         // Verifica se já existe um "Sem Variacao"

@@ -12,11 +12,6 @@
                     @else
                         <i class='text-muted'>{ Sem Variação }</i>
                     @endif
-                    @if (!empty($pv->codmarca))
-                        <a href="{{ url("marca/$pv->codmarca") }}">
-                            {{ $pv->Marca->marca }}
-                        </a>
-                    @endif
                     @if(!empty($pv->descontinuado))
                     <span class='text-danger'>
                   descontinuado desde {{ formataData($pv->descontinuado, 'L') }}

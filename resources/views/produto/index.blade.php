@@ -235,11 +235,6 @@
                             @else
                                 <i>{ Sem Variação }</i>
                             @endif
-                            @if (!empty($pv->codmarca))
-                                <a href="{{ url("marca/$pv->codmarca") }}">
-                                    {{ $pv->Marca->marca }}
-                                </a>
-                            @endif
                             <div class="pull-right">
                                 {{ $pv->referencia }}
                             </div>

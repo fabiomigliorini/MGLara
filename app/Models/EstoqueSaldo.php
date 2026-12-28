@@ -312,10 +312,7 @@ class EstoqueSaldo extends MGModel
         }
 
         if (!empty($filtro['codmarca'])) {
-            $query->where(function ($q2) use ($filtro) {
-                $q2->orWhere('tblproduto.codmarca', '=', $filtro['codmarca']);
-                $q2->orWhere('tblprodutovariacao.codmarca', '=', $filtro['codmarca']);
-            });
+            $query->where('tblproduto.codmarca', '=', $filtro['codmarca']);
         }
 
         if (!empty($filtro['saldo']) || !empty($filtro['minimo']) || !empty($filtro['maximo'])) {
@@ -479,9 +476,7 @@ class EstoqueSaldo extends MGModel
         // Monta tabelas da Query
         $qry = DB::table('tblproduto as p');
         $qry->join('tblprodutovariacao as pv', 'pv.codproduto', '=', 'p.codproduto');
-        $qry->leftJoin('tblmarca as m', function ($join) {
-            $join->on('m.codmarca', '=', DB::raw('coalesce(pv.codmarca, p.codmarca)'));
-        });
+        $qry->leftJoin('tblmarca as m', 'm.codmarca', '=', 'p.codmarca');
         $qry->leftJoin('tblunidademedida as um', 'um.codunidademedida', '=', 'p.codunidademedida');
         $qry->leftJoin('tblsubgrupoproduto as sgp', 'sgp.codsubgrupoproduto', '=', 'p.codsubgrupoproduto');
         $qry->leftJoin('tblgrupoproduto as gp', 'gp.codgrupoproduto', '=', 'sgp.codgrupoproduto');
@@ -1038,7 +1033,7 @@ class EstoqueSaldo extends MGModel
             left join tblestoquelocalprodutovariacao elpv_filial on (elpv_filial.codprodutovariacao = iq.codprodutovariacao and elpv_filial.codestoquelocal = {$filtro['codestoquelocalfilial']})
             left join tblestoquesaldo es_filial on (es_filial.codestoquelocalprodutovariacao = elpv_filial.codestoquelocalprodutovariacao and es_filial.fiscal = false)
             left join tblproduto p on (p.codproduto = pv.codproduto)
-            left join tblmarca m on (m.codmarca = coalesce(pv.codmarca, p.codmarca))
+            left join tblmarca m on (m.codmarca = p.codmarca)
             ";
 
         $s_and = 'WHERE';

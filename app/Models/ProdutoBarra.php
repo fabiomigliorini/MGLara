@@ -227,9 +227,6 @@ class ProdutoBarra extends MGModel
     
     public function Marca()
     {
-        if (!empty($this->ProdutoVariacao->codmarca)) {
-            return $this->ProdutoVariacao->Marca();
-        } 
         return $this->Produto->Marca();
     }
 
