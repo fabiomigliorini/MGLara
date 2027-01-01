@@ -725,6 +725,165 @@ END;
     return $campo . $script;
 });
 
+/* NBS */
+Form::macro('select2Nbs', function($name, $value = null, $options = [])
+{
+    if (empty($options['id']))
+        $options['id'] = $name;
+
+    if (empty($options['placeholder']))
+        $options['placeholder'] = 'NBS...';
+
+    if (empty($options['allowClear']))
+        $options['allowClear'] = true;
+    $options['allowClear'] = ($options['allowClear'])?'true':'false';
+
+    if (empty($options['closeOnSelect']))
+        $options['closeOnSelect'] = true;
+    $options['closeOnSelect'] = ($options['closeOnSelect'])?'true':'false';
+
+    $script = <<< END
+        <script type="text/javascript">
+            $(document).ready(function() {
+                $('#{$options['id']}').select2({
+                    placeholder: '{$options['placeholder']}',
+                    minimumInputLength: 0,
+                    allowClear: {$options['allowClear']},
+                    closeOnSelect: {$options['closeOnSelect']},
+                    formatResult: function(item) {
+                        var markup = "";
+                        markup    += "<b>" + item.codigo + "</b>&nbsp;";
+                        markup    += "<span>" + item.descricao + "</span>";
+                        return markup;
+                    },
+                    formatSelection: function(item) {
+                        return item.codigo + "&nbsp;" + item.descricao;
+                    },
+                    ajax:{
+                        url:baseUrl+"/nbs/listagem-json",
+                        dataType:'json',
+                        quietMillis:500,
+                        data:function(term, page) {
+                            return {
+                                q: term,
+                                page: page
+                            };
+                        },
+                        results:function(data, page) {
+                            return {results: data.data, more: data.more};
+                        }
+                    },
+                    initSelection:function (element, callback) {
+                        $.ajax({
+                            type: "GET",
+                            url: baseUrl+"/nbs/listagem-json",
+                            data: "id="+$('#{$options['id']}').val(),
+                            dataType: "json",
+                            success: function(result) { callback(result); }
+                        });
+                    },
+                    width:'resolve'
+                });
+            });
+        </script>
+END;
+
+    $campo = Form::text($name, $value, $options);
+
+    return $campo . $script;
+});
+
+/* TRIBUTACAO NACIONAL */
+Form::macro('select2TributacaoNacional', function($name, $value = null, $options = [])
+{
+    if (empty($options['id']))
+        $options['id'] = $name;
+
+    if (empty($options['codnbs']))
+        $options['codnbs'] = 'codnbs';
+
+    if (empty($options['placeholder']))
+        $options['placeholder'] = 'Tributação Nacional...';
+
+    if (empty($options['allowClear']))
+        $options['allowClear'] = true;
+    $options['allowClear'] = ($options['allowClear'])?'true':'false';
+
+    if (empty($options['closeOnSelect']))
+        $options['closeOnSelect'] = true;
+    $options['closeOnSelect'] = ($options['closeOnSelect'])?'true':'false';
+
+    $script = <<< END
+        <script type="text/javascript">
+            $(document).ready(function() {
+                $('#{$options['id']}').select2({
+                    placeholder: '{$options['placeholder']}',
+                    minimumInputLength: 0,
+                    allowClear: {$options['allowClear']},
+                    closeOnSelect: {$options['closeOnSelect']},
+                    formatResult: function(item) {
+                        var markup = "";
+                        markup    += "<b>" + item.codigo + "</b>&nbsp;";
+                        markup    += "<span>" + item.descricao + "</span>";
+                        return markup;
+                    },
+                    formatSelection: function(item) {
+                        return item.codigo + "&nbsp;" + item.descricao;
+                    },
+                    ajax:{
+                        url:baseUrl+"/tributacao-nacional/listagem-json",
+                        dataType:'json',
+                        quietMillis:500,
+                        data:function(term, page) {
+                            return {
+                                q: term,
+                                page: page,
+                                codnbs: $('#{$options['codnbs']}').val()
+                            };
+                        },
+                        results:function(data, page) {
+                            return {results: data.data, more: data.more};
+                        }
+                    },
+                    initSelection:function (element, callback) {
+                        $.ajax({
+                            type: "GET",
+                            url: baseUrl+"/tributacao-nacional/listagem-json",
+                            data: "id="+$('#{$options['id']}').val(),
+                            dataType: "json",
+                            success: function(result) { callback(result); }
+                        });
+                    },
+                    width:'resolve'
+                });
+
+                // Trocou o NBS: sobrou um codigo so, ja escolhe; o que estava nao vale mais, limpa
+                $('#{$options['codnbs']}').change(function () {
+                    var codnbs = $(this).val();
+                    if (!codnbs) {
+                        return;
+                    }
+                    $.getJSON(baseUrl+"/tributacao-nacional/listagem-json", {codnbs: codnbs}, function(result) {
+                        if ($('#{$options['codnbs']}').val() != codnbs) {
+                            return;
+                        }
+                        var atual = $('#{$options['id']}').val();
+                        if (result.data.length === 1) {
+                            $('#{$options['id']}').select2('data', result.data[0]);
+                        } else if (atual && !result.data.some(function(item) { return item.id == atual; })) {
+                            $('#{$options['id']}').select2('data', null);
+                        }
+                    });
+                });
+            });
+        </script>
+END;
+
+    $campo = Form::text($name, $value, $options);
+
+    return $campo . $script;
+});
+
 /* PESSOA */
 Form::macro('select2Pessoa', function($name, $value = null, $options = [])
 {

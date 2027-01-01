@@ -6,6 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use Auth;
 use MGLara\Models\Ncm;
 use MGLara\Models\Tributacao;
+use MGLara\Models\TributacaoNacional;
 use MGLara\Models\Produto;
 use MGLara\Models\Marca;
 use MGLara\Models\ProdutoEmbalagem;
@@ -72,6 +73,18 @@ class ValidatorServiceProvider extends ServiceProvider
         });  
 	*/
         
+        /**
+         * Codigo de tributacao nacional tem que ser um dos ligados ao NBS do produto de servico
+         * @param string $parameters[0] codnbs
+         */
+        $this->app['validator']->extend('validaTributacaoNacional', function ($attribute, $value, $parameters)
+        {
+            if (empty($parameters[0])) {
+                return true;
+            }
+            return TributacaoNacional::ligadoAoNbs($value, $parameters[0]);
+        });
+
         $this->app['validator']->extend('validaMarca', function ($attribute, $value, $parameters)
         {
             $marca = Marca::find($parameters[0]);

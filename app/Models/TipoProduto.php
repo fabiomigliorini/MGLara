@@ -24,6 +24,7 @@ namespace MGLara\Models;
 class TipoProduto extends MGModel
 {
     const MERCADORIA = 0;
+    const SERVICO = 9;
     
     protected $table = 'tbltipoproduto';
     protected $primaryKey = 'codtipoproduto';

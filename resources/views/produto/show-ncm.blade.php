@@ -21,6 +21,24 @@
                     @endif
                 </td> 
             </tr> 
+            @if($model->Nbs)
+            <tr> 
+                <th scope="row">NBS</th> 
+                <td>
+                    <strong>{{ formataNbs($model->Nbs->codigo) }}</strong>
+                    - {{ $model->Nbs->descricao }}
+                </td> 
+            </tr> 
+            @endif
+            @if($model->TributacaoNacional)
+            <tr> 
+                <th scope="row">Tributação Nacional</th> 
+                <td>
+                    <strong>{{ formataTributacaoNacional($model->TributacaoNacional->codigo) }}</strong>
+                    - {{ $model->TributacaoNacional->descricao }}
+                </td> 
+            </tr> 
+            @endif
             @foreach($model->Ncm->IbptaxS as $ibpt)
             <tr> 
                 <th scope="row">IBPT</th> 

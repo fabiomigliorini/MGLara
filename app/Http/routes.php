@@ -90,6 +90,12 @@ Route::group(['middleware' => 'auth'], function() {
     Route::get('cest/listagem-json', 'CestController@listagemJson');
     Route::resource('cest', 'CestController');
 
+    /* NBS */
+    Route::get('nbs/listagem-json', 'NbsController@listagemJson');
+
+    /* Tributacao Nacional */
+    Route::get('tributacao-nacional/listagem-json', 'TributacaoNacionalController@listagemJson');
+
     /* Marca */
     Route::get('marca/listagem-json', 'MarcaController@listagemJson');
     Route::resource('marca/inativar', 'MarcaController@inativar');

@@ -27,14 +27,18 @@ use Carbon\Carbon;
  * @property  bigint                         $codusuariocriacao
  * @property  bigint                         $codncm
  * @property  bigint                         $codcest
+ * @property  bigint                         $codnbs
+ * @property  bigint                         $codtributacaonacional
  *
  * Chaves Estrangeiras
  * @property  Cest                           $Cest
  * @property  Marca                          $Marca
+ * @property  Nbs                            $Nbs
  * @property  Ncm                            $Ncm
  * @property  SubGrupoProduto                $SubGrupoProduto
  * @property  TipoProduto                    $TipoProduto
  * @property  Tributacao                     $Tributacao
+ * @property  TributacaoNacional             $TributacaoNacional
  * @property  UnidadeMedida                  $UnidadeMedida
  * @property  Usuario                        $UsuarioAlteracao
  * @property  Usuario                        $UsuarioCriacao
@@ -67,6 +71,8 @@ class Produto extends MGModel
         'titulosite',
         'codncm',
         'codcest',
+        'codnbs',
+        'codtributacaonacional',
         'observacoes',
         'abc',
         'peso',
@@ -107,6 +113,8 @@ class Produto extends MGModel
             'codtipoproduto'    => 'required|numeric',
             'codncm'            => 'required|numeric|validaNcm',
             //'codcest'           => 'numeric|required_if:codtributacao,'.Tributacao::SUBSTITUICAO,
+            'codnbs'            => 'numeric',
+            'codtributacaonacional' => "numeric|validaTributacaoNacional:$this->codnbs",
         ];
 
         if ($this->conferenciaperiodica) {
@@ -129,6 +137,7 @@ class Produto extends MGModel
             'codtipoproduto.required'       => 'O campo Tipo não pode ser vazio',
             'codncm.required'               => 'O campo NCM não pode ser vazio',
             'codncm.valida_ncm'             => 'Ncm Inválido',
+            'codtributacaonacional.valida_tributacao_nacional' => 'O código de tributação nacional não é um dos ligados a este NBS!',
             'estoque.accepted'              => 'Produto que precisa de conferência periódica deve estar marcado para controlar o Estoque!',
         ];
 
@@ -144,6 +153,11 @@ class Produto extends MGModel
     public function Marca()
     {
         return $this->belongsTo(Marca::class, 'codmarca', 'codmarca');
+    }
+
+    public function Nbs()
+    {
+        return $this->belongsTo(Nbs::class, 'codnbs', 'codnbs');
     }
 
     public function Ncm()
@@ -164,6 +178,11 @@ class Produto extends MGModel
     public function Tributacao()
     {
         return $this->belongsTo(Tributacao::class, 'codtributacao', 'codtributacao');
+    }
+
+    public function TributacaoNacional()
+    {
+        return $this->belongsTo(TributacaoNacional::class, 'codtributacaonacional', 'codtributacaonacional');
     }
 
     public function UnidadeMedida()

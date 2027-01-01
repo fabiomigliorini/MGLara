@@ -135,6 +135,29 @@
         ]) !!}</div>
     </div>
 
+    <div id="div-servico">
+        <div class="form-group">
+            {!! Form::label('codnbs', 'NBS', ['class' => 'col-sm-3 control-label']) !!}
+            <div class="col-sm-9">{!! Form::select2Nbs('codnbs', null, [
+                'class' => 'form-control',
+                'id' => 'codnbs',
+                'style' => 'width:100%',
+                'placeholder' => 'NBS',
+            ]) !!}</div>
+        </div>
+
+        <div class="form-group">
+            {!! Form::label('codtributacaonacional', 'Tributação Nacional', ['class' => 'col-sm-3 control-label']) !!}
+            <div class="col-sm-9">{!! Form::select2TributacaoNacional('codtributacaonacional', null, [
+                'class' => 'form-control',
+                'id' => 'codtributacaonacional',
+                'style' => 'width:100%',
+                'placeholder' => 'Código de Tributação Nacional',
+                'codnbs' => 'codnbs',
+            ]) !!}</div>
+        </div>
+    </div>
+
 </div>
 
 <div class='col-md-7'>
@@ -352,6 +375,13 @@
             $('#estoque').bootstrapSwitch();
             $('#conferenciaperiodica').bootstrapSwitch();
             // $('#site').bootstrapSwitch();
+
+            // NBS e tributacao nacional so no tipo Servicos
+            function mostraServico() {
+                $('#div-servico').toggle($('#codtipoproduto').val() == {{ \MGLara\Models\TipoProduto::SERVICO }});
+            }
+            $('#codtipoproduto').change(mostraServico);
+            mostraServico();
 
             @if (!empty($model->codsubgrupoproduto))
                 $('#codsecaoproduto').val(

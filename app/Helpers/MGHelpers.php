@@ -113,6 +113,18 @@ if(!function_exists('formataCest')) {
     }
 }
 
+if(!function_exists('formataNbs')) {
+    function formataNbs ($string){
+        return formataPorMascara($string, "#.####.##.##", false);
+    }
+}
+
+if(!function_exists('formataTributacaoNacional')) {
+    function formataTributacaoNacional ($string){
+        return formataPorMascara($string, "##.##.##", false);
+    }
+}
+
 if(!function_exists('formataPorMascara')) {
     function formataPorMascara ($string, $mascara, $somenteNumeros = true){
         if ($somenteNumeros)
