@@ -123,7 +123,7 @@ class MercosPedido
 
             // sem PDV, os totais eram calculados pelas triggers de
             // tblnegocio/tblnegocioprodutobarra, removidas em 25/09/2026
-            if (empty($n->codpdv)) {
+            if (empty($n->coddispositivoperfil)) {
                 static::totalizaNegocio($n);
             }
         }
